@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Omnider\Laravel;
 
 use GuzzleHttp\Client as GuzzleClient;
-use Omnider\Laravel\Exception\OmniderException;
 use Omnider\Laravel\Http\HttpClient;
 use Omnider\Laravel\Resource\Contacts;
+use Omnider\Laravel\Resource\OAuth;
 
 /**
  * Omnider REST API client for Laravel.
@@ -26,15 +26,13 @@ final class Client
 
     private ?Contacts $contacts = null;
 
+    private ?OAuth $oauth = null;
+
     /**
      * @param array{base_uri?: string, timeout?: float, guzzle?: GuzzleClient} $options
      */
-    public function __construct(string $apiKey, array $options = [])
+    public function __construct(string $apiKey = '', array $options = [])
     {
-        if ($apiKey === '') {
-            throw new OmniderException('Omnider API key must not be empty.');
-        }
-
         $this->apiKey = $apiKey;
         $this->baseUri = rtrim($options['base_uri'] ?? self::DEFAULT_BASE_URI, '/');
 
@@ -61,5 +59,10 @@ final class Client
     public function contacts(): Contacts
     {
         return $this->contacts ??= new Contacts($this->http);
+    }
+
+    public function oauth(): OAuth
+    {
+        return $this->oauth ??= new OAuth($this->http);
     }
 }

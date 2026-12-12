@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Omnider\Laravel\Tests;
 
 use Omnider\Laravel\Client;
-use Omnider\Laravel\Exception\OmniderException;
 use PHPUnit\Framework\TestCase;
 
 final class ClientTest extends TestCase
@@ -18,9 +17,10 @@ final class ClientTest extends TestCase
         $this->assertSame(Client::DEFAULT_BASE_URI, $client->baseUri());
     }
 
-    public function test_rejects_empty_api_key(): void
+    public function test_allows_empty_api_key_for_oauth_bootstrap(): void
     {
-        $this->expectException(OmniderException::class);
-        new Client('');
+        $client = new Client('');
+        $this->assertSame('', $client->apiKey());
+        $this->assertNotNull($client->oauth());
     }
 }
