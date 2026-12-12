@@ -7,6 +7,7 @@ namespace Omnider\Laravel;
 use GuzzleHttp\Client as GuzzleClient;
 use Omnider\Laravel\Http\HttpClient;
 use Omnider\Laravel\Resource\Agents;
+use Omnider\Laravel\Resource\Appointments;
 use Omnider\Laravel\Resource\Campaigns;
 use Omnider\Laravel\Resource\Channels;
 use Omnider\Laravel\Resource\Contacts;
@@ -54,6 +55,8 @@ final class Client
     private ?Campaigns $campaigns = null;
 
     private ?Channels $channels = null;
+
+    private ?Appointments $appointments = null;
 
     /**
      * @param array{base_uri?: string, timeout?: float, guzzle?: GuzzleClient} $options
@@ -126,5 +129,10 @@ final class Client
     public function channels(): Channels
     {
         return $this->channels ??= new Channels($this->http);
+    }
+
+    public function appointments(): Appointments
+    {
+        return $this->appointments ??= new Appointments($this->http);
     }
 }
