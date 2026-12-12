@@ -6,13 +6,24 @@ namespace Omnider\Laravel;
 
 use GuzzleHttp\Client as GuzzleClient;
 use Omnider\Laravel\Http\HttpClient;
+use Omnider\Laravel\Resource\Agents;
 use Omnider\Laravel\Resource\Contacts;
+use Omnider\Laravel\Resource\Departments;
+use Omnider\Laravel\Resource\Labels;
 use Omnider\Laravel\Resource\OAuth;
+use Omnider\Laravel\Resource\Templates;
+use Omnider\Laravel\Resource\WhatsappTemplates;
 
 /**
  * Omnider REST API client for Laravel.
  *
- * Self-contained Laravel package client.
+ * Usage:
+ *   $omnider = new \Omnider\Laravel\Client(apiKey: 'od_...');
+ *   $omnider->contacts()->list(['page' => 1]);
+ *
+ * OAuth bootstrap (no access token yet):
+ *   $omnider = new \Omnider\Laravel\Client('');
+ *   $auth = $omnider->oauth()->createAuthorizationUrl([...]);
  */
 final class Client
 {
@@ -27,6 +38,16 @@ final class Client
     private ?Contacts $contacts = null;
 
     private ?OAuth $oauth = null;
+
+    private ?Labels $labels = null;
+
+    private ?Departments $departments = null;
+
+    private ?Agents $agents = null;
+
+    private ?Templates $templates = null;
+
+    private ?WhatsappTemplates $whatsappTemplates = null;
 
     /**
      * @param array{base_uri?: string, timeout?: float, guzzle?: GuzzleClient} $options
@@ -64,5 +85,30 @@ final class Client
     public function oauth(): OAuth
     {
         return $this->oauth ??= new OAuth($this->http);
+    }
+
+    public function labels(): Labels
+    {
+        return $this->labels ??= new Labels($this->http);
+    }
+
+    public function departments(): Departments
+    {
+        return $this->departments ??= new Departments($this->http);
+    }
+
+    public function agents(): Agents
+    {
+        return $this->agents ??= new Agents($this->http);
+    }
+
+    public function templates(): Templates
+    {
+        return $this->templates ??= new Templates($this->http);
+    }
+
+    public function whatsappTemplates(): WhatsappTemplates
+    {
+        return $this->whatsappTemplates ??= new WhatsappTemplates($this->http);
     }
 }

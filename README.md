@@ -64,6 +64,17 @@ Auth: `Authorization: Bearer` + `X-API-Token`. Responses are associative arrays 
 | `contacts()->update` | `PUT /contacts/:id` |
 | `contacts()->upsert` | `PUT /contacts/update` |
 
+
+## Catalog resources (GET)
+
+| Method | HTTP |
+|--------|------|
+| `labels()->list` | `GET /labels` |
+| `departments()->list` | `GET /departments` |
+| `agents()->list` | `GET /agents` |
+| `templates()->list` / `retrieve` | `GET /templates`, `GET /templates/:id` |
+| `whatsappTemplates()->list` / `retrieve` | `GET /whatsapp-templates`, `GET /whatsapp-templates/:id` |
+
 ## Develop
 
 ```bash
