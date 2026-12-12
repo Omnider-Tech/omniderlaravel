@@ -1,0 +1,49 @@
+{
+  "name": "omnider/laravel",
+  "description": "Laravel SDK for the Omnider REST API",
+  "version": "0.1.0",
+  "type": "library",
+  "license": "MIT",
+  "keywords": ["omnider", "laravel", "api", "sdk"],
+  "homepage": "https://omnider.com",
+  "authors": [
+    {
+      "name": "Omnider",
+      "homepage": "https://omnider.com"
+    }
+  ],
+  "require": {
+    "php": "^8.2",
+    "guzzlehttp/guzzle": "^7.8",
+    "illuminate/support": "^11.0 || ^12.0"
+  },
+  "require-dev": {
+    "orchestra/testbench": "^9.0 || ^10.0",
+    "phpunit/phpunit": "^11.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Omnider\\Laravel\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Omnider\\Laravel\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Omnider\\Laravel\\OmniderServiceProvider"
+      ],
+      "aliases": {
+        "Omnider": "Omnider\\Laravel\\Facades\\Omnider"
+      }
+    }
+  },
+  "scripts": {
+    "test": "phpunit"
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}

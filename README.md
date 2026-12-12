@@ -1,0 +1,80 @@
+# omnider/laravel
+
+Official Laravel SDK for the Omnider REST API.
+
+Self-contained package (service provider, config, facade, DI). Namespace: `Omnider\Laravel\`.
+
+## Requirements
+
+- PHP **8.2+**
+- Laravel **11** or **12**
+- Composer 2
+
+## Install
+
+```bash
+composer require omnider/laravel
+```
+
+Publish config (optional):
+
+```bash
+php artisan vendor:publish --tag=omnider-config
+```
+
+## Environment
+
+```env
+OMNIDER_API_KEY=od_...
+# OMNIDER_BASE_URI=https://rest.omnider.com
+# OMNIDER_TIMEOUT=30
+```
+
+## Usage
+
+```php
+use Omnider\Laravel\Facades\Omnider;
+use Omnider\Laravel\Client;
+
+// Facade
+$list = Omnider::contacts()->list(['page' => 1, 'search' => 'Ayşe']);
+$found = Omnider::contacts()->find(['phone' => '905551112233']);
+
+// DI
+public function __construct(private Client $omnider) {}
+
+$this->omnider->contacts()->create([
+    'channel_id' => '...',
+    'phone' => '905551112233',
+    'name' => 'Ayşe Yılmaz',
+]);
+```
+
+Auth: `Authorization: Bearer` + `X-API-Token`. Responses are associative arrays (`data` / `meta` envelope).
+
+## Contacts API surface
+
+| Method | HTTP |
+|--------|------|
+| `contacts()->list` | `GET /contacts` |
+| `contacts()->find` | `GET /contacts/find` |
+| `contacts()->retrieve` | `GET /contacts/:id` |
+| `contacts()->create` | `POST /contacts` |
+| `contacts()->capture` | `POST /contacts/capture` |
+| `contacts()->update` | `PUT /contacts/:id` |
+| `contacts()->upsert` | `PUT /contacts/update` |
+
+## Develop
+
+```bash
+composer install
+composer test
+```
+
+## Package
+
+| Field | Value |
+|-------|-------|
+| Packagist | `omnider/laravel` |
+| Namespace | `Omnider\Laravel\` |
+| License | MIT |
