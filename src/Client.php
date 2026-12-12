@@ -8,6 +8,7 @@ use GuzzleHttp\Client as GuzzleClient;
 use Omnider\Laravel\Http\HttpClient;
 use Omnider\Laravel\Resource\Agents;
 use Omnider\Laravel\Resource\Campaigns;
+use Omnider\Laravel\Resource\Channels;
 use Omnider\Laravel\Resource\Contacts;
 use Omnider\Laravel\Resource\Departments;
 use Omnider\Laravel\Resource\Labels;
@@ -51,6 +52,8 @@ final class Client
     private ?WhatsappTemplates $whatsappTemplates = null;
 
     private ?Campaigns $campaigns = null;
+
+    private ?Channels $channels = null;
 
     /**
      * @param array{base_uri?: string, timeout?: float, guzzle?: GuzzleClient} $options
@@ -118,5 +121,10 @@ final class Client
     public function campaigns(): Campaigns
     {
         return $this->campaigns ??= new Campaigns($this->http);
+    }
+
+    public function channels(): Channels
+    {
+        return $this->channels ??= new Channels($this->http);
     }
 }
